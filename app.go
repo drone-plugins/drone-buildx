@@ -8,7 +8,6 @@ import (
 	"path/filepath"
 	"runtime"
 	"strings"
-	"time"
 
 	"github.com/drone-plugins/drone-plugin-lib/drone"
 	"github.com/joho/godotenv"
@@ -737,10 +736,7 @@ func configureArtifactoryOIDC(
 	}
 	credential, err := exchangeArtifactoryOIDCCredential(
 		ctx,
-		&http.Client{
-			Transport: http.DefaultTransport.(*http.Transport).Clone(),
-			Timeout:   30 * time.Second,
-		},
+		artifactory.NewExchangeHTTPClient(),
 		endpoint,
 		inputs.IDToken,
 		inputs.ProviderName,
