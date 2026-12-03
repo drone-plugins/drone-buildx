@@ -1,4 +1,4 @@
-FROM alpine:3.22 AS ca-certificates
+FROM alpine:3.23 AS ca-certificates
 RUN apk add --no-cache 'ca-certificates>=20261020-r0'
 
 FROM plugins/buildx:linux-amd64@sha256:726931af05c0a2ff8de3137a05f44afe10454eb3a2db68d58b7dc1aa3ea8ed43

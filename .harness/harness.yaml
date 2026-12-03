@@ -1185,7 +1185,7 @@ pipeline:
                       name: Build Binaries
                       spec:
                         connectorRef: Plugins_Docker_Hub_Connector
-                        image: alpine:3.22
+                        image: alpine:3.23
                         shell: Sh
                         command: |-
                           export PATH="$PWD/.go-toolchain/bin:$PATH" GOPATH=/go GOTOOLCHAIN=local
