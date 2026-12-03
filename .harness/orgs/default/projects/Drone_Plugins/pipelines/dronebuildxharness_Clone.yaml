@@ -32,8 +32,8 @@ pipeline:
                   type: Run
                   name: Vet
                   spec:
-                    connectorRef: HHI_Public_Images
-                    image: harness0.harness.io/oci/docker_artifacts/hhi/go:1.26.10@sha256:718fddf012b3a305e936ae9964e5a642036bcb7b4c6c0786e2f78f238d637db8
+                    connectorRef: Plugins_Docker_Hub_Connector
+                    image: golang:1.26.10-alpine3.23
                     shell: Sh
                     command: go vet ./...
               - step:
@@ -41,8 +41,8 @@ pipeline:
                   type: Run
                   name: Test
                   spec:
-                    connectorRef: HHI_Public_Images
-                    image: harness0.harness.io/oci/docker_artifacts/hhi/go:1.26.10@sha256:718fddf012b3a305e936ae9964e5a642036bcb7b4c6c0786e2f78f238d637db8
+                    connectorRef: Plugins_Docker_Hub_Connector
+                    image: golang:1.26.10-alpine3.23
                     shell: Sh
                     command: go test -cover ./...
     - parallel:
@@ -69,8 +69,8 @@ pipeline:
                       type: Run
                       name: Build Binary
                       spec:
-                        connectorRef: HHI_Public_Images
-                        image: harness0.harness.io/oci/docker_artifacts/hhi/go:1.26.10@sha256:718fddf012b3a305e936ae9964e5a642036bcb7b4c6c0786e2f78f238d637db8
+                        connectorRef: Plugins_Docker_Hub_Connector
+                        image: golang:1.26.10-alpine3.23
                         shell: Sh
                         command: |-
                           # force go modules
@@ -105,9 +105,6 @@ pipeline:
                         settings:
                           pull_image: true
                           no_cache: true
-                          base_image_registry: harness0.harness.io
-                          base_image_username: <+secrets.getValue("harness0HARUsername")>
-                          base_image_password: <+secrets.getValue("harness0HARPAT")>
                           username: drone
                           password: <+secrets.getValue("Plugins_Docker_Hub_Pat")>
                           repo: plugins/buildx
@@ -126,8 +123,6 @@ pipeline:
                           PLUGIN_NO_CACHE: "true"
                           PLUGIN_PULL_IMAGE: "true"
                           PLUGIN_ENABLE_CACHE: "false"
-                        baseImageConnectorRefs:
-                          - HHI_Public_Images
                         connectorRef: Plugins_Docker_Hub_Connector
                         repo: plugins/buildx
                         tags:
@@ -160,8 +155,8 @@ pipeline:
                       type: Run
                       name: Build Binary
                       spec:
-                        connectorRef: HHI_Public_Images
-                        image: harness0.harness.io/oci/docker_artifacts/hhi/go:1.26.10@sha256:718fddf012b3a305e936ae9964e5a642036bcb7b4c6c0786e2f78f238d637db8
+                        connectorRef: Plugins_Docker_Hub_Connector
+                        image: golang:1.26.10-alpine3.23
                         shell: Sh
                         command: |-
                           # force go modules
@@ -196,9 +191,6 @@ pipeline:
                         settings:
                           pull_image: true
                           no_cache: true
-                          base_image_registry: harness0.harness.io
-                          base_image_username: <+secrets.getValue("harness0HARUsername")>
-                          base_image_password: <+secrets.getValue("harness0HARPAT")>
                           username: drone
                           password: <+secrets.getValue("Plugins_Docker_Hub_Pat")>
                           repo: plugins/buildx-heroku
@@ -217,8 +209,6 @@ pipeline:
                           PLUGIN_NO_CACHE: "true"
                           PLUGIN_PULL_IMAGE: "true"
                           PLUGIN_ENABLE_CACHE: "false"
-                        baseImageConnectorRefs:
-                          - HHI_Public_Images
                         connectorRef: Plugins_Docker_Hub_Connector
                         repo: plugins/buildx-heroku
                         tags:
@@ -251,8 +241,8 @@ pipeline:
                       type: Run
                       name: Build Binary
                       spec:
-                        connectorRef: HHI_Public_Images
-                        image: harness0.harness.io/oci/docker_artifacts/hhi/go:1.26.10@sha256:718fddf012b3a305e936ae9964e5a642036bcb7b4c6c0786e2f78f238d637db8
+                        connectorRef: Plugins_Docker_Hub_Connector
+                        image: golang:1.26.10-alpine3.23
                         shell: Sh
                         command: |-
                           # force go modules
@@ -287,9 +277,6 @@ pipeline:
                         settings:
                           pull_image: true
                           no_cache: true
-                          base_image_registry: harness0.harness.io
-                          base_image_username: <+secrets.getValue("harness0HARUsername")>
-                          base_image_password: <+secrets.getValue("harness0HARPAT")>
                           username: drone
                           password: <+secrets.getValue("Plugins_Docker_Hub_Pat")>
                           repo: plugins/buildx
@@ -308,8 +295,6 @@ pipeline:
                           PLUGIN_NO_CACHE: "true"
                           PLUGIN_PULL_IMAGE: "true"
                           PLUGIN_ENABLE_CACHE: "false"
-                        baseImageConnectorRefs:
-                          - HHI_Public_Images
                         connectorRef: Plugins_Docker_Hub_Connector
                         repo: plugins/buildx
                         tags:
@@ -342,8 +327,8 @@ pipeline:
                       type: Run
                       name: Build Binary
                       spec:
-                        connectorRef: HHI_Public_Images
-                        image: harness0.harness.io/oci/docker_artifacts/hhi/go:1.26.10@sha256:718fddf012b3a305e936ae9964e5a642036bcb7b4c6c0786e2f78f238d637db8
+                        connectorRef: Plugins_Docker_Hub_Connector
+                        image: golang:1.26.10-alpine3.23
                         shell: Sh
                         command: |-
                           # force go modules
@@ -378,9 +363,6 @@ pipeline:
                         settings:
                           pull_image: true
                           no_cache: true
-                          base_image_registry: harness0.harness.io
-                          base_image_username: <+secrets.getValue("harness0HARUsername")>
-                          base_image_password: <+secrets.getValue("harness0HARPAT")>
                           username: drone
                           password: <+secrets.getValue("Plugins_Docker_Hub_Pat")>
                           repo: plugins/buildx-heroku
@@ -399,8 +381,6 @@ pipeline:
                           PLUGIN_NO_CACHE: "true"
                           PLUGIN_PULL_IMAGE: "true"
                           PLUGIN_ENABLE_CACHE: "false"
-                        baseImageConnectorRefs:
-                          - HHI_Public_Images
                         connectorRef: Plugins_Docker_Hub_Connector
                         repo: plugins/buildx-heroku
                         tags:
@@ -1185,20 +1165,20 @@ pipeline:
                       name: Prepare patched Go SDK
                       identifier: Build_Binaries_GoSDK
                       spec:
-                        image: harness0.harness.io/oci/docker_artifacts/hhi/go:1.26.10@sha256:718fddf012b3a305e936ae9964e5a642036bcb7b4c6c0786e2f78f238d637db8
+                        image: golang:1.26.10-alpine3.23
                         shell: Sh
-                        command: mkdir -p .hhi-go-toolchain && cp -a /usr/lib/go/. .hhi-go-toolchain/
-                        connectorRef: HHI_Public_Images
+                        command: mkdir -p .go-toolchain && cp -a /usr/local/go/. .go-toolchain/
+                        connectorRef: Plugins_Docker_Hub_Connector
                   - step:
                       identifier: Build_Binaries
                       type: Run
                       name: Build Binaries
                       spec:
-                        connectorRef: HHI_Public_Images
-                        image: harness0.harness.io/oci/docker_artifacts/hhi/harnessos-alpine:1@sha256:290a37c85b4284d2c11fa0778e5da79643d912a1f5a57d6f701b77644503b7e7
+                        connectorRef: Plugins_Docker_Hub_Connector
+                        image: alpine:3.23
                         shell: Sh
                         command: |-
-                          export PATH="$PWD/.hhi-go-toolchain/bin:$PATH" GOPATH=/go GOTOOLCHAIN=local
+                          export PATH="$PWD/.go-toolchain/bin:$PATH" GOPATH=/go GOTOOLCHAIN=local
                           GOOS=linux   GOARCH=amd64   go build -ldflags "-s -w" -a -tags netgo -o release/drone-buildx-linux-amd64 ./cmd/drone-docker
                           GOOS=linux   GOARCH=arm64   go build -ldflags "-s -w" -a -tags netgo -o release/drone-buildx-linux-arm64 ./cmd/drone-docker
                           GOOS=darwin  GOARCH=amd64   go build -ldflags "-s -w" -a -tags netgo -o release/drone-buildx-darwin-amd64 ./cmd/drone-docker
